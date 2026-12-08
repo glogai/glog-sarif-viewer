@@ -1,0 +1,42 @@
+
+{
+  "name": "Glog.AI SARIF Viewer",
+  "short_name": "Glog.AI SARIF",
+  "description": "Glog.AI SARIF log viewer. Professional security analysis tool that works offline",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#0B75CB",
+  "orientation": "any",
+  "categories": ["utilities", "development", "security"],
+  "icons": [
+    {
+      "src": "Glog-G-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "Glog-G.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "Glog-G-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "Upload SARIF",
+      "url": "./",
+      "description": "Upload and analyze SARIF security files"
+    }
+  ],
+  "related_applications": [],
+  "prefer_related_applications": false,
+  "capture_links": "none"
+}

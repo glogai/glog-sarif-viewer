@@ -1,0 +1,193 @@
+@import 'tailwindcss';
+@import 'tw-animate-css';
+
+/* The app has no dark theme: dark: styles apply only inside a .dark element, never from the
+   system setting. */
+@custom-variant dark (&:is(.dark *));
+
+/* Colours, radii and severity shades come from the CSS variables below. */
+@theme {
+  --color-border: hsl(var(--border));
+  --color-input: hsl(var(--input));
+  --color-ring: hsl(var(--ring));
+  --color-background: hsl(var(--background));
+  --color-foreground: hsl(var(--foreground));
+
+  --color-primary: hsl(var(--primary));
+  --color-primary-foreground: hsl(var(--primary-foreground));
+  --color-primary-hover: hsl(var(--primary-hover));
+
+  --color-secondary: hsl(var(--secondary));
+  --color-secondary-foreground: hsl(var(--secondary-foreground));
+
+  --color-destructive: hsl(var(--destructive));
+  --color-destructive-foreground: hsl(var(--destructive-foreground));
+
+  --color-muted: hsl(var(--muted));
+  --color-muted-foreground: hsl(var(--muted-foreground));
+
+  --color-accent: hsl(var(--accent));
+  --color-accent-foreground: hsl(var(--accent-foreground));
+
+  --color-popover: hsl(var(--popover));
+  --color-popover-foreground: hsl(var(--popover-foreground));
+
+  --color-card: hsl(var(--card));
+  --color-card-foreground: hsl(var(--card-foreground));
+
+  --color-sev-critical: hsl(var(--sev-critical));
+  --color-sev-critical-fg: hsl(var(--sev-critical-fg));
+  --color-sev-critical-text: hsl(var(--sev-critical-text));
+  --color-sev-high: hsl(var(--sev-high));
+  --color-sev-high-fg: hsl(var(--sev-high-fg));
+  --color-sev-high-text: hsl(var(--sev-high-text));
+  --color-sev-medium: hsl(var(--sev-medium));
+  --color-sev-medium-fg: hsl(var(--sev-medium-fg));
+  --color-sev-medium-text: hsl(var(--sev-medium-text));
+  --color-sev-low: hsl(var(--sev-low));
+  --color-sev-low-fg: hsl(var(--sev-low-fg));
+  --color-sev-low-text: hsl(var(--sev-low-text));
+  --color-sev-info: hsl(var(--sev-info));
+  --color-sev-info-fg: hsl(var(--sev-info-fg));
+  --color-sev-info-text: hsl(var(--sev-info-text));
+
+  --radius-lg: var(--radius);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-sm: calc(var(--radius) - 4px);
+}
+
+@layer base {
+  :root {
+    color-scheme: light;
+
+    /* Theme colours follow the Glog.AI platform, so the viewer and the platform read as one
+       product. */
+    --background: 0 0% 100%;
+    --foreground: 210 40% 15%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 210 40% 15%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 210 40% 15%;
+
+    /* Glog.AI blue; white button text clears 4.5:1. */
+    --primary: 207 90% 42%;
+    --primary-foreground: 0 0% 100%;
+    --primary-hover: 207 90% 36%;
+
+    --secondary: 210 17% 93%;
+    --secondary-foreground: 210 40% 15%;
+
+    --muted: 210 17% 95%;
+    /* 5.1:1 on white. */
+    --muted-foreground: 210 20% 44%;
+
+    --accent: 186 100% 42%;
+    --accent-foreground: 210 40% 15%;
+
+    --destructive: 0 72% 51%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 210 20% 90%;
+    --input: 210 20% 90%;
+    --ring: 207 90% 54%;
+
+    --radius: 0.5rem;
+
+    /* Severity, separate from --primary and --destructive: Critical dark red, High red, Medium
+       orange, Low yellow, one danger scale with no green, which would read as "safe". Each fill
+       has a foreground that clears 4.5:1 on it (4.8:1 for High), and a -text shade for icons and
+       text on the page (5.1:1 or more). pdfStyle.ts uses the same colours. */
+    --sev-critical: 0 63% 31%;
+    --sev-critical-fg: 0 0% 100%;
+    --sev-critical-text: 0 63% 31%;
+    --sev-high: 0 72% 51%;
+    --sev-high-fg: 0 0% 100%;
+    --sev-high-text: 0 74% 42%;
+    --sev-medium: 25 95% 53%;
+    --sev-medium-fg: 210 40% 15%;
+    --sev-medium-text: 17 88% 40%;
+    --sev-low: 45 93% 47%;
+    --sev-low-fg: 210 40% 15%;
+    --sev-low-text: 32 81% 29%;
+    --sev-info: 204 94% 94%;
+    --sev-info-fg: 201 90% 27%;
+    --sev-info-text: 201 90% 27%;
+
+    --sidebar-background: 0 0% 98%;
+    --sidebar-foreground: 210 40% 15%;
+    --sidebar-primary: 207 90% 42%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 210 17% 95%;
+    --sidebar-accent-foreground: 210 40% 15%;
+    --sidebar-border: 210 20% 90%;
+    --sidebar-ring: 207 90% 54%;
+  }
+
+  .dark {
+    --background: 222.2 84% 4.9%;
+    --foreground: 210 40% 98%;
+
+    --card: 222.2 84% 4.9%;
+    --card-foreground: 210 40% 98%;
+
+    --popover: 222.2 84% 4.9%;
+    --popover-foreground: 210 40% 98%;
+
+    --primary: 210 40% 98%;
+    --primary-foreground: 222.2 47.4% 11.2%;
+
+    --secondary: 217.2 32.6% 17.5%;
+    --secondary-foreground: 210 40% 98%;
+
+    --muted: 217.2 32.6% 17.5%;
+    --muted-foreground: 215 20.2% 65.1%;
+
+    --accent: 217.2 32.6% 17.5%;
+    --accent-foreground: 210 40% 98%;
+
+    --destructive: 0 62.8% 30.6%;
+    --destructive-foreground: 210 40% 98%;
+
+    --border: 217.2 32.6% 17.5%;
+    --input: 217.2 32.6% 17.5%;
+    --ring: 212.7 26.8% 83.9%;
+    --sidebar-background: 240 5.9% 10%;
+    --sidebar-foreground: 240 4.8% 95.9%;
+    --sidebar-primary: 224.3 76.3% 48%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 240 3.7% 15.9%;
+    --sidebar-accent-foreground: 240 4.8% 95.9%;
+    --sidebar-border: 240 3.7% 15.9%;
+    --sidebar-ring: 217.2 91.2% 59.8%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+  }
+
+  /* Tailwind 4 leaves buttons with the default arrow; keep the pointer they had. */
+  button:not(:disabled),
+  [role="button"]:not(:disabled) {
+    cursor: pointer;
+  }
+}
+
+#root {
+  width: 100% !important;
+  height: 100% !important;
+}
+
+html, body {
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+}

@@ -1,0 +1,15 @@
+Glog.AI SARIF Viewer
+Copyright 2025-2026 GLOG.AI d.o.o.
+
+This product is licensed under the Apache License, Version 2.0 (see LICENSE).
+
+This product includes third-party open-source software. Their licenses and notices are listed in
+THIRD-PARTY-NOTICES.txt, which every build also publishes as third-party-notices.txt.
+
+The demo scan, public/demo.sarif, is a Glog.AI scan of a small, deliberately vulnerable sample
+bookstore written for this project. Its code snippets are part of this product and covered by
+the same license.
+
+"Glog.AI", "GLOG.AI", the Glog.AI logo and the G tile are trademarks of GLOG.AI d.o.o. The trademark
+and brand asset files in public/ (Glog*, GlogAI*, favicon.*, apple-touch-icon.png) are not licensed
+under the Apache License 2.0; see TRADEMARKS.md.

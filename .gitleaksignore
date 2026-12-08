@@ -1,0 +1,3 @@
+# Placeholder values inside the demo scan's example code (a shortened hash and a JWT header), not secrets.
+public/demo.sarif:generic-api-key:5529
+public/demo.sarif:generic-api-key:5609

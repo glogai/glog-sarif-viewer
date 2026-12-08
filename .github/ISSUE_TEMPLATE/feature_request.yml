@@ -1,0 +1,21 @@
+name: Feature request
+description: Suggest a change or a new capability.
+labels: [enhancement]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: The problem
+      description: What are you trying to do, and what gets in the way today?
+    validations:
+      required: true
+  - type: textarea
+    id: idea
+    attributes:
+      label: Your idea
+      description: How you would like the viewer to help. Sketches and examples are welcome.
+  - type: textarea
+    id: scanner
+    attributes:
+      label: Scanner
+      description: If it is about SARIF from a particular tool, which tool and version.
